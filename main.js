@@ -48,6 +48,7 @@ document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',a
     const result=await response.json();
     if(!response.ok||String(result.success)!=='true')throw new Error(result.message);
     form.reset();
+    if(window.gtag)gtag('event','generate_lead',{form_name:form.classList.contains('order-form')?'order':'contact'});
     toast('Thank you! Your message has been sent. We will contact you soon.','success');
   }catch(error){
     console.error(error);
