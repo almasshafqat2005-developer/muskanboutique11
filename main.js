@@ -25,7 +25,7 @@ function toast(text,type){
   setTimeout(()=>box.remove(),8000);
 }
 
-// Both forms are emailed through FormSubmit, so no backend is needed.
+// All forms are emailed through FormSubmit, so no backend is needed.
 document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',async event=>{
   event.preventDefault();
   const button=form.querySelector('[type=submit]');
@@ -48,8 +48,9 @@ document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',a
     const result=await response.json();
     if(!response.ok||String(result.success)!=='true')throw new Error(result.message);
     form.reset();
-    if(window.gtag)gtag('event','generate_lead',{form_name:form.classList.contains('order-form')?'order':'contact'});
-    toast('Thank you! Your message has been sent. We will contact you soon.','success');
+    const subscribing=form.classList.contains('subscribe-form');
+    if(window.gtag)gtag('event',subscribing?'sign_up':'generate_lead',{form_name:subscribing?'subscribe':form.classList.contains('order-form')?'order':'contact'});
+    toast(subscribing?'Thank you for subscribing!':'Thank you! Your message has been sent. We will contact you soon.','success');
   }catch(error){
     console.error(error);
     toast(/activat/i.test(error.message)
